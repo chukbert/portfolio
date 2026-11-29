@@ -27,38 +27,27 @@ pnpm lint
 
 ## Architecture
 
-The project uses the **Next.js App Router** with the following structure:
+The project uses the **Next.js App Router**. All copy lives in one data file, so content edits never touch layout code.
 
 ```
 temp-app/
 ├── src/
-│   ├── app/
-│   │   ├── layout.tsx      # Root layout with fonts
-│   │   ├── page.tsx        # Home page (assembles components)
-│   │   ├── globals.css     # Global styles + Tailwind v4
-│   │   └── seha/           # Project detail page
-│   └── components/
-│       ├── Navbar.tsx      # Fixed navigation
-│       ├── Hero.tsx        # Hero section with photo
-│       ├── Projects.tsx    # Portfolio projects grid
-│       ├── About.tsx       # About section + education
-│       └── Footer.tsx      # Contact footer
-├── public/images/          # Static images
-└── package.json
+│   ├── content/site.ts         # ALL copy: profile, products, clients, experience, skills
+│   ├── components/ui.tsx       # Header, SectionHead, Pipeline, StatusBadge, ContactBlock, Footer
+│   └── app/
+│       ├── layout.tsx          # Fonts (next/font: Geist, Geist Mono, Instrument Serif), metadata, JSON-LD
+│       ├── page.tsx            # Home: hero, stats, products, clients, principles, experience, skills, more work
+│       ├── work/[slug]/page.tsx# Case study template, statically generated from site.ts
+│       ├── sitemap.ts
+│       └── globals.css         # Design tokens (light + dark via prefers-color-scheme)
+├── public/cv-faiz-muhammad-muflich.pdf   # CV linked from the site; replace when the CV changes
+└── public/images/              # Screenshots
 ```
 
 ## Key Patterns
 
-- **Styling**: Tailwind CSS v4 with `@import "tailwindcss"` syntax
-- **Animations**: Framer Motion for scroll-triggered reveals
-- **Fonts**: Playfair Display (serif), DM Sans (sans), JetBrains Mono (mono)
-- **Colors**: Editorial theme with warm paper tones (#faf8f5), editorial red accent (#c41e3a)
-- **Images**: next/image with fill layout for responsive images
-- **Components**: Client components use "use client" directive with framer-motion
-
-## Development Notes
-
-- The portfolio uses an editorial/magazine aesthetic with serif typography
-- Project images are in `/public/images/`
-- Component data (projects, skills) is defined inline in each component file
-- The site is statically generated (SSG) for performance
+- **Content**: edit `src/content/site.ts`. Add a case study by adding an entry to `products` or `clients`.
+- **Private repos**: most product and client repos are private. Never link them; use `note` and "demo on request".
+- **Styling**: Tailwind CSS v4. Component classes (`.wrap`, `.card`, `.chip`, `.btn`) sit in `@layer components` so utilities can override them.
+- **No client JS** on the home page; animations are CSS-only and respect `prefers-reduced-motion`.
+- Old URLs `/seha`, `/paham-pajak`, `/creator-pulse`, `/komate` redirect in `next.config.ts`.
